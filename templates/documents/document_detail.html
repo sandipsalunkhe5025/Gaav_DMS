@@ -1,0 +1,82 @@
+{% extends "base/base.html" %}
+{% block title %}{{ doc.title }}{% endblock %}
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'documents:document_list' %}">Documents</a></li>
+<li class="breadcrumb-item active">{{ doc.title|truncatechars:30 }}</li>
+{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <!-- Main info -->
+  <div class="col-md-8">
+    <div class="card p-4">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+          <h5 class="fw-bold mb-1">{{ doc.title }}</h5>
+          <span class="badge badge-{{ doc.status }} me-2">{{ doc.get_status_display }}</span>
+          {% if doc.category %}<span class="badge bg-light text-dark border">{{ doc.category }}</span>{% endif %}
+        </div>
+        <div class="d-flex gap-2">
+          <a href="{% url 'documents:document_download' doc.pk %}" class="btn btn-sm btn-success">
+            <i class="bi bi-download me-1"></i>Download
+          </a>
+          {% if user.role == 'ADMIN' or user.role == 'TALATHI' or user.is_superuser %}
+          <a href="{% url 'documents:document_verify' doc.pk %}" class="btn btn-sm btn-outline-primary">
+            <i class="bi bi-check-circle me-1"></i>Verify
+          </a>
+          {% endif %}
+          {% if user.role == 'ADMIN' or user.is_superuser %}
+          <a href="{% url 'documents:document_delete' doc.pk %}" class="btn btn-sm btn-outline-danger">
+            <i class="bi bi-trash"></i>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if doc.description %}<p class="text-muted">{{ doc.description }}</p>{% endif %}
+
+      <!-- Preview for images -->
+      {% if doc.is_image %}
+      <div class="text-center my-3">
+        <img src="{{ doc.file.url }}" class="img-fluid rounded" style="max-height:400px" alt="{{ doc.title }}"/>
+      </div>
+      {% else %}
+      <div class="p-3 rounded text-center" style="background:#f8fafc;border:2px dashed #e2e8f0">
+        <i class="bi bi-file-earmark-pdf fs-1 text-danger"></i>
+        <p class="mb-1 fw-semibold">{{ doc.filename }}</p>
+        <small class="text-muted">{{ doc.file_size_kb }} KB &bull; {{ doc.extension|upper }}</small>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Sidebar info -->
+  <div class="col-md-4">
+    <div class="card p-3 mb-3">
+      <h6 class="fw-semibold mb-3 text-muted small text-uppercase">Document Info</h6>
+      <dl class="row mb-0 small">
+        <dt class="col-5">Family</dt>
+        <dd class="col-7"><a href="{% url 'families:family_detail' doc.family.pk %}">{{ doc.family.head_name }}</a></dd>
+        {% if doc.member %}
+        <dt class="col-5">Member</dt><dd class="col-7">{{ doc.member.full_name }}</dd>
+        {% endif %}
+        <dt class="col-5">Uploaded by</dt><dd class="col-7">{{ doc.uploaded_by|default:"-" }}</dd>
+        <dt class="col-5">Uploaded on</dt><dd class="col-7">{{ doc.uploaded_at|date:"d M Y" }}</dd>
+        <dt class="col-5">Downloads</dt><dd class="col-7">{{ doc.download_count }}</dd>
+        {% if doc.expiry_date %}
+        <dt class="col-5">Expiry</dt><dd class="col-7">{{ doc.expiry_date|date:"d M Y" }}</dd>
+        {% endif %}
+        {% if doc.verified_by %}
+        <dt class="col-5">Verified by</dt><dd class="col-7">{{ doc.verified_by }}</dd>
+        <dt class="col-5">Verified on</dt><dd class="col-7">{{ doc.verified_at|date:"d M Y" }}</dd>
+        {% endif %}
+      </dl>
+    </div>
+
+    {% if doc.status == 'REJECTED' and doc.rejection_reason %}
+    <div class="alert alert-danger small py-2">
+      <strong>Rejection Reason:</strong><br/>{{ doc.rejection_reason }}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

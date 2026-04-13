@@ -1,0 +1,45 @@
+{% extends "base/base.html" %}
+{% block title %}{{ action }} Member{% endblock %}
+{% block content %}
+<div class="card p-4" style="max-width:600px">
+  <h5 class="fw-bold mb-1">{{ action }} Member</h5>
+  <p class="text-muted small mb-4">Family: <strong>{{ family.head_name }}</strong></p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Full Name *</label>{{ form.full_name }}
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small fw-semibold">Relation *</label>{{ form.relation }}
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small fw-semibold">Gender *</label>{{ form.gender }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small fw-semibold">Date of Birth</label>{{ form.date_of_birth }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small fw-semibold">Occupation</label>{{ form.occupation }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small fw-semibold">Education</label>{{ form.education }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Aadhaar Number</label>{{ form.aadhar_number }}
+      </div>
+      <div class="col-md-3 d-flex align-items-end">
+        <div class="form-check">{{ form.is_alive }} <label class="form-check-label small">Is Alive</label></div>
+      </div>
+      <div class="col-12">
+        <label class="form-label small fw-semibold">Notes</label>{{ form.notes }}
+      </div>
+    </div>
+    {% if form.errors %}<div class="alert alert-danger mt-3 small">{{ form.errors }}</div>{% endif %}
+    <div class="mt-4 d-flex gap-2">
+      <button type="submit" class="btn btn-success">{{ action }} Member</button>
+      <a href="{% url 'families:family_detail' family.pk %}" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base/base.html" %}
+{% block title %}Upload Document{% endblock %}
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'documents:document_list' %}">Documents</a></li>
+<li class="breadcrumb-item active">Upload</li>
+{% endblock %}
+{% block content %}
+<div class="card p-4" style="max-width:650px">
+  <h5 class="fw-bold mb-4"><i class="bi bi-cloud-upload me-2 text-success"></i>Upload Document</h5>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Family *</label>{{ form.family }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Member (optional)</label>{{ form.member }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Category *</label>{{ form.category }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Expiry Date</label>{{ form.expiry_date }}
+      </div>
+      <div class="col-12">
+        <label class="form-label small fw-semibold">Document Title *</label>{{ form.title }}
+      </div>
+      <div class="col-12">
+        <label class="form-label small fw-semibold">Description</label>{{ form.description }}
+      </div>
+      <div class="col-12">
+        <label class="form-label small fw-semibold">File * <small class="text-muted">(PDF, JPG, PNG, DOC – max 10 MB)</small></label>
+        {{ form.file }}
+      </div>
+    </div>
+    {% if form.errors %}<div class="alert alert-danger mt-3 small">{{ form.errors }}</div>{% endif %}
+    <div class="mt-4 d-flex gap-2">
+      <button type="submit" class="btn btn-success">Upload Document</button>
+      <a href="{% url 'documents:document_list' %}" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

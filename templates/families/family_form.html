@@ -1,0 +1,62 @@
+{% extends "base/base.html" %}
+{% block title %}{{ action }} Family{% endblock %}
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'families:family_list' %}">Families</a></li>
+<li class="breadcrumb-item active">{{ action }} Family</li>
+{% endblock %}
+{% block content %}
+<div class="card p-4" style="max-width:700px">
+  <h5 class="fw-bold mb-4">{{ action }} Family Record</h5>
+  <form method="post">
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Head Name *</label>
+        {{ form.head_name }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Phone *</label>
+        {{ form.phone }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Email</label>
+        {{ form.email }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Village</label>
+        {{ form.village }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small fw-semibold">Ward Number</label>
+        {{ form.ward_number }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small fw-semibold">Ration Card No.</label>
+        {{ form.ration_card }}
+      </div>
+      <div class="col-md-4">
+        <label class="form-label small fw-semibold">Aadhaar (Head)</label>
+        {{ form.aadhar_head }}
+      </div>
+      <div class="col-12">
+        <label class="form-label small fw-semibold">Address *</label>
+        {{ form.address }}
+      </div>
+      <div class="col-12">
+        <label class="form-label small fw-semibold">Link User Account</label>
+        {{ form.head_user }}
+        <div class="form-text">Link a registered user to this family as the family head.</div>
+      </div>
+      <div class="col-12">
+        <label class="form-label small fw-semibold">Notes</label>
+        {{ form.notes }}
+      </div>
+    </div>
+    {% if form.errors %}<div class="alert alert-danger mt-3 small">{{ form.errors }}</div>{% endif %}
+    <div class="mt-4 d-flex gap-2">
+      <button type="submit" class="btn btn-success">{{ action }} Family</button>
+      <a href="{% url 'families:family_list' %}" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

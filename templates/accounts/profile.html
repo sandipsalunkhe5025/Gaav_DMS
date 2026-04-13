@@ -1,0 +1,43 @@
+{% extends "base/base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'accounts:dashboard' %}">Home</a></li>
+<li class="breadcrumb-item active">Profile</li>
+{% endblock %}
+{% block content %}
+<div class="card p-4" style="max-width:600px">
+  <h5 class="fw-bold mb-4"><i class="bi bi-person-circle me-2"></i>My Profile</h5>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">First Name</label>{{ form.first_name }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Last Name</label>{{ form.last_name }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Email</label>{{ form.email }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Phone</label>{{ form.phone }}
+      </div>
+      <div class="col-12">
+        <label class="form-label small fw-semibold">Village</label>{{ form.village_name }}
+      </div>
+      <div class="col-12">
+        <label class="form-label small fw-semibold">Address</label>{{ form.address }}
+      </div>
+      <div class="col-12">
+        <label class="form-label small fw-semibold">Profile Picture</label>{{ form.profile_pic }}
+        {% if user.profile_pic %}
+          <div class="mt-2"><img src="{{ user.profile_pic.url }}" class="rounded-circle" width="60" height="60" style="object-fit:cover"/></div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="mt-4">
+      <button type="submit" class="btn btn-success">Save Changes</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

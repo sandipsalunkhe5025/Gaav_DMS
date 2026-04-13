@@ -1,0 +1,46 @@
+{% extends "base/base.html" %}
+{% block title %}Edit User{% endblock %}
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'accounts:user_list' %}">Users</a></li>
+<li class="breadcrumb-item active">Edit {{ target.username }}</li>
+{% endblock %}
+{% block content %}
+<div class="card p-4" style="max-width:600px">
+  <h5 class="fw-bold mb-4">Edit User: {{ target.get_full_name|default:target.username }}</h5>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">First Name</label>{{ form.first_name }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Last Name</label>{{ form.last_name }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Email</label>{{ form.email }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Phone</label>{{ form.phone }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Role</label>{{ form.role }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small fw-semibold">Village</label>{{ form.village_name }}
+      </div>
+      <div class="col-12">
+        <label class="form-label small fw-semibold">Address</label>{{ form.address }}
+      </div>
+      <div class="col-12 form-check ms-2">
+        {{ form.is_approved }}
+        <label class="form-check-label small fw-semibold">Approved (can log in)</label>
+      </div>
+    </div>
+    {% if form.errors %}<div class="alert alert-danger mt-3 small">{{ form.errors }}</div>{% endif %}
+    <div class="d-flex gap-2 mt-4">
+      <button type="submit" class="btn btn-success">Save Changes</button>
+      <a href="{% url 'accounts:user_list' %}" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

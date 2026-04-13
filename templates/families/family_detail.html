@@ -1,0 +1,110 @@
+{% extends "base/base.html" %}
+{% block title %}{{ family.head_name }} Family{% endblock %}
+{% block breadcrumb %}
+<li class="breadcrumb-item"><a href="{% url 'accounts:dashboard' %}">Home</a></li>
+<li class="breadcrumb-item"><a href="{% url 'families:family_list' %}">Families</a></li>
+<li class="breadcrumb-item active">{{ family.head_name }}</li>
+{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
+  <div>
+    <h5 class="fw-bold mb-0">{{ family.head_name }} Family</h5>
+    <small class="text-muted">{{ family.village }} {% if family.ward_number %}&bull; Ward {{ family.ward_number }}{% endif %}</small>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    {% if user.role == 'ADMIN' or user.role == 'TALATHI' or user.is_superuser %}
+    <a href="{% url 'families:family_edit' family.pk %}" class="btn btn-sm btn-outline-primary">
+      <i class="bi bi-pencil me-1"></i>Edit
+    </a>
+    <a href="{% url 'families:member_add' family.pk %}" class="btn btn-sm btn-outline-success">
+      <i class="bi bi-person-plus me-1"></i>Add Member
+    </a>
+    {% endif %}
+    <a href="{% url 'documents:document_upload' %}" class="btn btn-sm btn-success">
+      <i class="bi bi-cloud-upload me-1"></i>Upload Doc
+    </a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <!-- Info Card -->
+  <div class="col-md-4">
+    <div class="card p-3 h-100">
+      <h6 class="fw-semibold mb-3 text-muted text-uppercase small">Family Info</h6>
+      <dl class="row mb-0" style="font-size:.9rem">
+        <dt class="col-5">Phone</dt><dd class="col-7">{{ family.phone }}</dd>
+        <dt class="col-5">Email</dt><dd class="col-7">{{ family.email|default:"-" }}</dd>
+        <dt class="col-5">Address</dt><dd class="col-7">{{ family.address }}</dd>
+        <dt class="col-5">Ration Card</dt><dd class="col-7">{{ family.ration_card|default:"-" }}</dd>
+        <dt class="col-5">Members</dt><dd class="col-7"><strong>{{ family.member_count }}</strong></dd>
+        <dt class="col-5">Added by</dt><dd class="col-7">{{ family.created_by|default:"-" }}</dd>
+        <dt class="col-5">Added on</dt><dd class="col-7">{{ family.created_at|date:"d M Y" }}</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Members -->
+  <div class="col-md-8">
+    <div class="card p-3 mb-3">
+      <h6 class="fw-semibold mb-3"><i class="bi bi-people me-1"></i> Family Members ({{ family.member_count }})</h6>
+      <div class="table-responsive">
+        <table class="table table-sm table-hover">
+          <thead class="table-light">
+            <tr><th>Name</th><th>Relation</th><th>Gender</th><th>Age</th><th>Occupation</th>
+            {% if user.role != 'FAMILY' or user.is_superuser %}<th></th>{% endif %}</tr>
+          </thead>
+          <tbody>
+          {% for m in members %}
+          <tr {% if not m.is_alive %}class="text-muted"{% endif %}>
+            <td class="fw-semibold">{{ m.full_name }}{% if not m.is_alive %} <span class="badge bg-secondary">Deceased</span>{% endif %}</td>
+            <td>{{ m.get_relation_display }}</td>
+            <td>{{ m.get_gender_display }}</td>
+            <td>{{ m.age|default:"-" }}</td>
+            <td><small>{{ m.occupation|default:"-" }}</small></td>
+            {% if user.role != 'FAMILY' or user.is_superuser %}
+            <td>
+              <a href="{% url 'families:member_edit' m.pk %}" class="btn btn-sm btn-outline-secondary py-0">Edit</a>
+            </td>
+            {% endif %}
+          </tr>
+          {% empty %}
+          <tr><td colspan="6" class="text-center text-muted small py-3">No members added yet.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Documents -->
+    <div class="card p-3">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-semibold mb-0"><i class="bi bi-folder2 me-1"></i> Documents ({{ documents.count }})</h6>
+        <a href="{% url 'documents:document_upload' %}" class="btn btn-sm btn-outline-success">Upload</a>
+      </div>
+      {% if documents %}
+      <div class="table-responsive">
+        <table class="table table-sm table-hover">
+          <thead class="table-light"><tr><th>Title</th><th>Category</th><th>Status</th><th>Date</th><th></th></tr></thead>
+          <tbody>
+          {% for doc in documents %}
+          <tr>
+            <td>{{ doc.title }}</td>
+            <td><small>{{ doc.category }}</small></td>
+            <td><span class="badge badge-{{ doc.status }}">{{ doc.get_status_display }}</span></td>
+            <td><small>{{ doc.uploaded_at|date:"d M Y" }}</small></td>
+            <td>
+              <a href="{% url 'documents:document_detail' doc.pk %}" class="btn btn-sm btn-outline-primary py-0">View</a>
+            </td>
+          </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p class="text-muted small">No documents uploaded yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

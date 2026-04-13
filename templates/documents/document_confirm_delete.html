@@ -1,0 +1,14 @@
+{% extends "base/base.html" %}
+{% block title %}Delete Document{% endblock %}
+{% block content %}
+<div class="card p-4" style="max-width:480px">
+  <h5 class="fw-bold text-danger mb-2"><i class="bi bi-exclamation-triangle me-2"></i>Delete Document</h5>
+  <p>Are you sure you want to delete <strong>"{{ doc.title }}"</strong>?
+  This will also remove the physical file and cannot be undone.</p>
+  <form method="post" class="d-flex gap-2 mt-3">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="{% url 'documents:document_detail' doc.pk %}" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

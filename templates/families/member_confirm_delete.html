@@ -1,0 +1,14 @@
+{% extends "base/base.html" %}
+{% block title %}Remove Member{% endblock %}
+{% block content %}
+<div class="card p-4" style="max-width:480px">
+  <h5 class="fw-bold text-danger mb-2"><i class="bi bi-exclamation-triangle me-2"></i>Remove Member</h5>
+  <p>Are you sure you want to remove <strong>{{ member.full_name }}</strong>
+  ({{ member.get_relation_display }}) from the {{ member.family.head_name }} family?</p>
+  <form method="post" class="d-flex gap-2 mt-3">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Remove</button>
+    <a href="{% url 'families:family_detail' member.family.pk %}" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}
